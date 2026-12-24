@@ -1,0 +1,188 @@
+/* tangentmeasure.com: one stylesheet for every page.
+   1. Tokens   2. Base   3. Backdrop, sheet and nav   4. Header and sections
+   5. Research themes and figures   6. Lists   7. Game banner   8. Small screens and print
+   To recolor the site, change only the tokens. */
+
+/* 1. Tokens ------------------------------------------------------------- */
+:root {
+  --backdrop: #e6e2d8;      /* behind the sheet */
+  --sheet: #fbfaf6;         /* the page itself */
+  --sheet-veil: rgb(251 250 246 / 0.93);  /* the sheet, letting the tree show faintly through */
+  --rule: #d3cec1;
+  --ink: #1d1f24;
+  --muted: #595b62;
+
+  --blue: #1c48b4;          /* links, figures */
+  --red: #c2441c;           /* burnt red-orange: hover, figures */
+  --green: #1e7b3c;         /* figures */
+
+  --font: "Figtree", system-ui, sans-serif;
+  --small: 0.9rem;
+  --h3: 1.2rem;
+  --h2: 1.6rem;
+  --name: clamp(2.5rem, 6vw, 3.6rem);
+  --section: 4rem;          /* space between sections */
+  --sheet-w: 62rem;
+  --pad: clamp(1.1rem, 5vw, 3.5rem);
+
+  --tree-h: min(86vh, 54rem);
+  --tree-w: calc(var(--tree-h) * 1.4075);  /* image shape; the trunk is 55.7% of the way across */
+}
+
+/* 2. Base ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 17px; scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { margin: 0; color: var(--ink); font: 400 1rem/1.6 var(--font); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.4rem; font-weight: 750; letter-spacing: -0.02em; }
+h2 { font-size: var(--h2); font-weight: 700; margin-bottom: 1.4rem; }
+h3 { font-size: var(--h3); font-weight: 650; }
+p { max-width: 46rem; }
+p + p { margin-top: 0.7rem; }
+ul, ol { list-style-type: ""; }  /* no markers; unlike "none", Safari still announces a list */
+img, svg { display: block; max-width: 100%; }
+a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--red); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.muted { color: var(--muted); }
+.small { font-size: var(--small); }
+.more { margin-top: 1.6rem; }
+/* Read aloud by screen readers, not shown */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Appears at the top left when reached with the Tab key */
+.skip { position: absolute; left: 0.5rem; top: -6rem; z-index: 3; padding: 0.6rem 1rem; background: var(--ink); color: var(--sheet); }
+.skip:focus { top: 0.5rem; color: var(--sheet); }
+main:focus { outline: none; }
+
+/* 3. Backdrop, sheet and nav ------------------------------------------------ */
+/* The tree grows from the bottom right corner of the window. On wide screens the sheet sits left of center so the
+   trunk stands clear of it, and the crown spreads behind the page. */
+body { background: var(--backdrop) url("img/tree.webp") no-repeat fixed;
+       background-size: var(--tree-w) auto;
+       background-position: right calc(var(--tree-w) * -0.443 + clamp(3rem, (100vw - var(--sheet-w)) * 0.3, 16rem)) bottom; }
+.sheet { max-width: var(--sheet-w); min-height: 100vh; padding: 0 var(--pad); background: var(--sheet-veil);
+         margin-left: max(0px, (100vw - var(--sheet-w)) * 0.3); }
+.nav { position: sticky; top: 0; z-index: 2; background: var(--sheet); border-bottom: 1px solid var(--rule); margin-bottom: 2rem; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; padding: 0.85rem 0; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.nav a:hover { color: var(--red); text-decoration: underline; }
+.nav li:not(.home) a[aria-current] { color: var(--blue); font-weight: 650; }
+.nav .home { margin-right: auto; }
+.nav .home a { font-weight: 700; }
+
+/* 4. Header and sections ----------------------------------------------------- */
+.hero { display: flow-root; margin-top: 2.6rem; }
+.hero img { float: right; width: 12rem; height: auto; margin: 0.4rem 0 1rem 2rem; border-radius: 3px; }
+.hero h1 { font-size: var(--name); letter-spacing: -0.025em; line-height: 1.05; }
+.hero .role { margin-top: 0.8rem; font-size: var(--h3); line-height: 1.4; }
+.hero address { margin-top: 0.8rem; font-style: normal; color: var(--muted); }
+.hero .bio { clear: both; max-width: none; margin-top: 1.4rem; font-size: 1.08rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; margin-top: 1rem; }
+section { margin-top: var(--section); }
+h1 + section { margin-top: 2rem; }
+h1 + p { margin-top: 0.5rem; }
+h1 + ul, h1 + p + ul { margin-top: 1.8rem; }
+
+.news { margin-top: 2.6rem; padding: 1.1rem 0; border: solid var(--rule); border-width: 1px 0; }
+.news h2 { font-size: var(--h3); margin-bottom: 0.6rem; }
+
+/* 5. Research themes and figures ------------------------------------------ */
+.theme { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0 2.2rem; align-items: start; }
+.theme + .theme { margin-top: 3rem; }
+.theme p { margin-top: 0.45rem; }
+.theme figure > svg, .theme figure > img { width: 100%; height: auto; }
+.theme figure > img.narrow { width: 11.5rem; }
+.theme figure > img { mix-blend-mode: multiply; }
+figcaption { margin-top: 0.5rem; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+figcaption + img { margin-top: 1.2rem; }
+
+.fig-lsa { max-width: 11.5rem; }
+.fig-lsa .curve { fill: none; stroke: var(--blue); stroke-width: 2; }
+.fig-lsa .model { stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.fig-lsa .lens { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.4; }
+.fig-lsa .spot { fill: none; stroke: var(--ink); stroke-width: 1; }
+.fig-lsa .lead { stroke: var(--ink); stroke-width: 0.8; }
+
+/* Squares touch, separated by thin ink lines. Empty space shows the page behind. */
+.fig-pack rect { stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.fig-pack .frame { fill: none; }
+.fig-pack text { font-family: var(--font); font-weight: 650; fill: var(--sheet); text-anchor: middle; dominant-baseline: central; }
+.fig-pack .blue rect { fill: var(--blue); }
+.fig-pack .red rect { fill: var(--red); }
+.fig-pack .green rect { fill: var(--green); }
+.fig-pack .blue.light rect { fill: color-mix(in srgb, var(--blue) 40%, var(--sheet)); }
+.fig-pack .red.light rect { fill: color-mix(in srgb, var(--red) 45%, var(--sheet)); }
+.fig-pack .light text { fill: var(--ink); }
+
+/* 6. Lists ----------------------------------------------------------------- */
+.papers { margin-top: 0.9rem; }
+.papers li { display: grid; grid-template-columns: 2.4rem 1fr; }
+.papers li + li { margin-top: 0.5rem; }
+.papers .arxiv { white-space: nowrap; }
+.papers .t { font-weight: 550; }
+.papers .n, .pubs .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.pubs > li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 1.2rem; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+.pubs > li:first-child { border-top: 0; }
+.pubs .title { font-size: 1rem; font-weight: 600; line-height: inherit; text-wrap: wrap; }
+.pubs summary, .pubs .meta a { position: relative; }  /* holds their hidden text in place */
+.pubs > li:target { background: color-mix(in srgb, var(--blue) 8%, var(--sheet)); }
+.pubs .body > p { max-width: 48rem; margin: 0; }
+.pubs .meta { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.pubs summary { cursor: pointer; width: max-content; color: var(--blue); }
+.pubs summary:hover { color: var(--red); }
+.pubs .toggles { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.pubs details[open] { flex-basis: 100%; }  /* an open abstract or citation takes the full width */
+.pubs pre { margin: 0; padding: 0.7rem 0.9rem; border: 1px solid var(--rule); font: 0.82rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { margin-top: 0.5rem; padding: 0.3rem 0.8rem; border: 1px solid var(--blue); border-radius: 4px; background: none; color: var(--blue); font: 500 var(--small) var(--font); cursor: pointer; }
+.copy:hover { border-color: var(--red); color: var(--red); }
+.pubs details div { max-width: 46rem; margin: 0.4rem 0 0.6rem; }
+
+dl.projects dt { font-size: var(--h3); font-weight: 650; }
+dl.projects dt .status { margin-left: 0.5rem; font-size: var(--small); font-weight: 400; color: var(--muted); }
+dl.projects dd { max-width: 44rem; margin-top: 0.2rem; }
+dl.projects dd + dt { margin-top: 1.3rem; }
+
+.dated > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 1rem; }
+.dated > li + li { margin-top: 0.75rem; }
+.dated .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.stack > li + li { margin-top: 0.75rem; }
+.people { columns: 3 13rem; column-gap: 2rem; }
+.people li { break-inside: avoid; margin-bottom: 0.35rem; }
+footer { margin-top: 4.5rem; padding: 1.2rem 0 2.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--small); }
+
+/* 7. Game banner ------------------------------------------------------------ */
+.sp-banner { display: flex; align-items: center; gap: 2.5rem; padding: 1.5rem 2.2rem; border-radius: 6px;
+             background: #0f1626; color: #f4f1ea; text-decoration: none; }
+.sp-banner:hover { color: #f4f1ea; }
+.sp-text { flex: 1; min-width: 0; }
+.sp-title { font-size: 1.9rem; font-weight: 750; letter-spacing: -0.015em; line-height: 1.1; }
+.sp-blurb { margin-top: 0.6rem; max-width: 32rem; color: #c3cad9; }
+.sp-cta { display: inline-block; margin-top: 1rem; padding: 0.45rem 1.1rem; border-radius: 4px; background: #f4f1ea; color: #0f1626; font-weight: 700; }
+.sp-banner:hover .sp-cta { background: #ffb020; }
+.sp-art { flex: none; width: 250px; height: auto; }
+.sp-art text { font-family: var(--font); font-weight: 800; fill: #141a2a; text-anchor: middle; dominant-baseline: central; }
+
+/* 8. Small screens and print -------------------------------------------------- */
+/* Without room beside the sheet, the backdrop tree is dropped and one grows at the end of the page instead. */
+@media (max-width: 72rem) {
+  body { background: var(--sheet); }
+  .sheet { margin: 0 auto; background: none; }
+  footer { padding-bottom: 0; }
+  footer::after { content: ""; display: block; width: min(100%, 34rem); aspect-ratio: 1500 / 1066; margin: 1rem 0 0 auto;
+                  background: url("img/tree.webp") bottom / contain no-repeat; }
+}
+@media (max-width: 40rem) {
+  html { font-size: 16px; }
+  .nav { position: static; }
+  .nav ul { gap: 0.2rem 1.1rem; }
+  .nav .home { flex-basis: 100%; }
+  .hero img { width: 7.5rem; margin-left: 1rem; }
+  .theme { grid-template-columns: minmax(0, 1fr); }
+  .theme figure { max-width: 18rem; margin-bottom: 1rem; }
+  .dated > li { grid-template-columns: minmax(0, 1fr); }
+  .sp-banner { flex-direction: column-reverse; align-items: stretch; gap: 1.2rem; padding: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { body { background: none; } .nav, .sp-banner, footer::after { display: none; } }
