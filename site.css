@@ -126,7 +126,7 @@ figcaption + img { margin-top: 1.2rem; }
 .pubs > li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 1.2rem; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
 .pubs > li:first-child { border-top: 0; }
 .pubs .title { font-size: 1rem; font-weight: 600; line-height: inherit; text-wrap: wrap; }
-.pubs summary, .pubs .meta a { position: relative; }  /* holds their hidden text in place */
+.pubs summary, .pubs .meta a, .pubs .toggles a { position: relative; }  /* holds their hidden text in place */
 .pubs > li:target { background: color-mix(in srgb, var(--blue) 8%, var(--sheet)); }
 .pubs .body > p { max-width: 48rem; margin: 0; }
 .pubs .meta { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
